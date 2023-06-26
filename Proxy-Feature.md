@@ -31,12 +31,21 @@ const openaiProxyJson = {
 proxyHelper = new ProxyHelper();
 proxyHelper.setOpenaiProxyValues(openaiProxyJson)
 
-3. Send the custom proxy with every call. <br>
-Example 1:
+3. Update the module to use the proxy.<br>
+- Example to update specific service:
 ```JS
 const chatbot = new Chatbot(apiKey, SupportedChatModels.OPENAI, proxyHelper);
 ```
-Example 2:
-```JS
-const htmlCode = await Gen.generate_html_page(prompt, openaiKey, modelName, proxyHelper);
+- Or call below singleton at the beginning of your application, ensuring all Openai connection go through the custom proxy:
 ```
+ProxyHelper.getInstance().setOpenaiProxyValues(openaiProxyJson);
+```
+### Clean
+To clean any custom proxy and direct all connections through the official Openai service:
+```
+ProxyHelper.getInstance().setOriginOpenai();
+```
+
+
+Note: Please ensure the proxy service you choose is trusted. Using proxies is your responsibility.
+
