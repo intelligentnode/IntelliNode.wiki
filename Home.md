@@ -28,8 +28,9 @@ The controller layer objects:
 
 The functions:
 * Chatbot.
-* Chatbot.
-* Chatbot.
+* Gen.
+* SemanticSearch.
+* TextAnalyzer.
 
 
 
