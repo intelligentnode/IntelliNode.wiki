@@ -1,4 +1,3 @@
-# Use Cases
 IntelliNode enables easy integration of cutting-edge AI models into your projects tailored to your business use cases. 
 
 ## Ecommerce materials
