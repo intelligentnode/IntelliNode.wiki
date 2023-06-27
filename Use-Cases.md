@@ -3,15 +3,22 @@ IntelliNode enables easy integration of cutting-edge AI models into your project
 ## Ecommerce materials
 This code sample demonstrates how to create e-commerce materials (product description, images, and audio) using IntelliNode and different AI models like OpenAI, Google, Stability, and Cohere. You can use the following code functions:
 
+<br/>
+
+```javascript
+const IntelliNode = require('intellinode');
+```
+
+<br/>
 
 1. **Generate product description**: The `generateProductDescription()` function utilizes the `RemoteLanguageModel` class, which fetches the product description from an AI model like OpenAI or Cohere. Provide the appropriate `apiKey`, `modelBackend`, and `modelName`.
 
 ```javascript
 async function generateProductDescription(textInput, apiKey, modelBackend) {
-  // available models: SupportedLangModels.OPENAI or SupportedLangModels.COHERE
-  const modelName = (modelBackend === SupportedLangModels.OPENAI) ? 'text-davinci-003' : 'command';
-  const langModel = new RemoteLanguageModel(apiKey, modelBackend);
-  const results = await langModel.generateText(new LanguageModelInput({
+  // available models: OPENAI or COHERE
+  const modelName = (modelBackend === IntelliNode.SupportedLangModels.OPENAI) ? 'text-davinci-003' : 'command';
+  const langModel = new IntelliNode.RemoteLanguageModel(apiKey, modelBackend);
+  const results = await langModel.generateText(new IntelliNode.LanguageModelInput({
     prompt: textInput,
     model: modelName,
     maxTokens: 300
@@ -24,8 +31,8 @@ async function generateProductDescription(textInput, apiKey, modelBackend) {
 
 ```javascript
 async function getImageDescription(textInput, openaiKey) {
-  const chatbot = new Chatbot(openaiKey);
-  const input = new ChatGPTInput('generate image description from paragraph to use it as prompt to generate image from DALL·E or stable diffusion image model. return only the image description to use it as direct input');
+  const chatbot = new IntelliNode.Chatbot(openaiKey);
+  const input = new IntelliNode.ChatGPTInput('generate image description from paragraph to use it as prompt to generate image from DALL·E or stable diffusion image model. return only the image description to use it as direct input');
   input.addUserMessage(textInput);
   const responses = await chatbot.chat(input);
   return responses[0].trim();
@@ -36,9 +43,10 @@ async function getImageDescription(textInput, openaiKey) {
 
 ```javascript
 async function generateImage(imageText, apiKey, modelBackend) {
-  // modelBackend = SupportedImageModels.STABILITY or SupportedImageModels.OPENAI
-  const imgModel = new RemoteImageModel(apiKey, modelBackend);
-  const imageInput = new ImageModelInput({
+  // available models: OPENAI or STABILITY
+  modelBackend = IntelliNode.SupportedImageModels.STABILITY
+  const imgModel = new IntelliNode.RemoteImageModel(apiKey, modelBackend);
+  const imageInput = new IntelliNode.ImageModelInput({
     prompt: imageText,
     numberOfImages: 3,
     width: 512,
@@ -52,16 +60,18 @@ async function generateImage(imageText, apiKey, modelBackend) {
 
 ```javascript
 async function generateSpeech(textInput, apiKey, modelBackend) {
-  // modelBackend = SupportedSpeechModels.GOOGLE
-  const speechModel = new RemoteSpeechModel(apiKey);
-  const input = new Text2SpeechInput({ text: textInput, language: 'en-gb' });
+  // modelBackend = IntelliNode.SupportedSpeechModels.GOOGLE
+  const speechModel = new IntelliNode.RemoteSpeechModel(apiKey);
+  const input = new IntelliNode.Text2SpeechInput({ text: textInput, language: 'en-gb' });
   const audioContent = await speechModel.generateSpeech(input);
-  return audioHelper.decode(audioContent);
+  return IntelliNode.AudioHelper.decode(audioContent);
 }
 ```
 
 ## HTML Pages
-IntelliNode facilitates the creation of dynamic HTML pages from text description. With its `generate_html_page()` and `save_html_page()` functions, you can create and store HTML pages with CSS and JavaScript. It is recommended to use GPT4 for this feature.
+IntelliNode provides powerful functions like `generate_html_page()` and `save_html_page()` to create and store HTML pages with CSS and JavaScript. In this use case, we will demonstrate how to generate an HTML registration page using GPT-4.
+
+<img src="https://github.com/Barqawiz/IntelliNode/blob/main/images/model_output/register-page.png" width="400em"/>
 
 First import the Gen function
 
@@ -92,5 +102,3 @@ const file_name = 'registration_page.html';
 
 await Gen.save_html_page(prompt, folder, file_name, openaiKey, modelName);
 ```
-
-<img src="https://github.com/Barqawiz/IntelliNode/blob/main/images/model_output/register-page.png" width="400em">
