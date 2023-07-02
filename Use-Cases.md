@@ -11,7 +11,8 @@ const IntelliNode = require('intellinode');
 
 <br/>
 
-1. **Generate product description**: The `generateProductDescription()` function utilizes the `RemoteLanguageModel` class, which fetches the product description from an AI model like OpenAI or Cohere. Provide the appropriate `apiKey`, `modelBackend`, and `modelName`.
+### 1. Generate product description:
+The `generateProductDescription()` function utilizes the `RemoteLanguageModel` class, which fetches the product description from an AI model like OpenAI or Cohere. Provide the appropriate `apiKey`, `modelBackend`, and `modelName`.
 
 ```javascript
 async function generateProductDescription(textInput, apiKey, modelBackend) {
@@ -27,7 +28,8 @@ async function generateProductDescription(textInput, apiKey, modelBackend) {
 }
 ```
 
-2. **Generate image description**: The `getImageDescription()` function uses the `Chatbot` class to generate tuned image description from user message. The users might not enter a text suitable for image generation models and this layer will ensure the image prompt quality.
+### 2. Generate image description
+The `getImageDescription()` function uses the `Chatbot` class to generate tuned image description from user message. The users might not enter a text suitable for image generation models and this layer will ensure the image prompt quality.
 
 ```javascript
 async function getImageDescription(textInput, openaiKey) {
@@ -39,7 +41,8 @@ async function getImageDescription(textInput, openaiKey) {
 }
 ```
 
-3. **Generate images**: The `generateImage()` function uses the `RemoteImageModel` class, which generates images from the description text. The generated images use stable diffusion or DALL·E models.
+### 3. Generate images 
+The `generateImage()` function uses the `RemoteImageModel` class, which generates images from the description text. The generated images use stable diffusion or DALL·E models.
 
 ```javascript
 async function generateImage(imageText, apiKey, modelBackend) {
@@ -55,8 +58,8 @@ async function generateImage(imageText, apiKey, modelBackend) {
   return await imgModel.generateImages(imageInput);
 }
 ```
-
-4. **Generate speech**: The `generateSpeech()` uses the `RemoteSpeechModel` and `AudioHelper` classes, which generate and save audio content based on the text input.
+### 4. Generate speech 
+The `generateSpeech()` uses the `RemoteSpeechModel` and `AudioHelper` classes, which generate and save audio content based on the text input.
 
 ```javascript
 async function generateSpeech(textInput, apiKey, modelBackend) {
