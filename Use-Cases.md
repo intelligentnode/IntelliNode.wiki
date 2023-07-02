@@ -68,7 +68,7 @@ async function generateSpeech(textInput, apiKey, modelBackend) {
 }
 ```
 
-## HTML Pages
+## Generate HTML Files
 IntelliNode provides powerful functions like `generate_html_page()` and `save_html_page()` to create and store HTML pages with CSS and JavaScript. In this use case, we will demonstrate how to generate an HTML registration page using GPT-4.
 
 <img src="https://github.com/Barqawiz/IntelliNode/blob/main/images/model_output/register-page.png" width="400em"/>
