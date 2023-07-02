@@ -11,7 +11,7 @@ const IntelliNode = require('intellinode');
 
 <br/>
 
-### 1. Generate product description:
+### 1. Generate product description
 The `generateProductDescription()` function utilizes the `RemoteLanguageModel` class, which fetches the product description from an AI model like OpenAI or Cohere. Provide the appropriate `apiKey`, `modelBackend`, and `modelName`.
 
 ```javascript
