@@ -48,6 +48,6 @@ input.addUserMessage('Explain the plot of the Inception movie in one line.');
 ```javascript
 const response = await chatbot.chat(input);
 
-console.log('Chatbot response (replicate):', response);
+console.log('- ', response);
 ```
 
