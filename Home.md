@@ -14,26 +14,26 @@ Intelligent Node is designed to provide unified access to various AI models. It 
 
 The wrapper layer objects in Intelligent Node include:
 
-* CohereAIWrapper: Provides access to the Cohere AI model.
-* GoogleAIWrapper: Enables interaction with the Google AI model.
-* HuggingWrapper: Provides the Hugging Face inference capability with endless open-source models.
-* OpenAIWrapper: Offers access to the OpenAI GPT models.
-* StabilityAIWrapper: Enables interaction with the stable diffusion image model.
-* StabilityAIWrapper: Provides access to Llama v2 chat models.
+* **CohereAIWrapper**: Provides access to the Cohere AI model.
+* **GoogleAIWrapper**: Enables interaction with the Google AI model.
+* **HuggingWrapper**: Provides the Hugging Face inference capability with endless open-source models.
+* **OpenAIWrapper**: Offers access to the OpenAI GPT models.
+* **StabilityAIWrapper**: Enables interaction with the stable diffusion image model.
+* **StabilityAIWrapper**: Provides access to Llama v2 chat models.
 
 The controller layer includes:
 
-* RemoteEmbedModel: Provides the ability to generate text embeddings using various AI models.
-* RemoteImageModel: Enables image generation with a unified access layer.
-* RemoteLanguageModel: Allows generation of text with a unified access layer.
-* RemoteSpeechModel: Provides speech generation capabilities.
+* **RemoteEmbedModel**: Provides the ability to generate text embeddings using various AI models.
+* **RemoteImageModel**: Enables image generation with a unified access layer.
+* **RemoteLanguageModel**: Allows generation of text with a unified access layer.
+* **RemoteSpeechModel**: Provides speech generation capabilities.
 
 Intelligent Node also provides a set of functions that offer higher-level abstraction:
 
-* Chatbot: A function that integrates chatbot capabilities using chatGPT and Llama models.
-* Gen: The fastest way to interact with AI models for your use cases, one line to generate tuned content, images, or code.
-* SemanticSearch: A function that speeds the semantic search integration using powerful embedding providers.
-* TextAnalyzer: sentiment analysis, text summaries, and more.
+* **Gen**: The fastest way to interact with AI models for your use cases, one line to generate tuned content.
+* **Chatbot**: A function that integrates chatbot capabilities using chatGPT and Llama models.
+* **SemanticSearch**: A function that speeds the semantic search integration using powerful embedding providers.
+* **TextAnalyzer**: sentiment analysis, text summaries, and more.
 
 
 ***
