@@ -70,7 +70,7 @@ const input = new LLamaReplicateInput(system, {model: Config2.getInstance().getP
 const input = new LLamaReplicateInput(system, {model: Config2.getInstance().getProperty('models.replicate.llama.70b')});
 ```
 
-## AWS SageMaker Integration:
+## AWS SageMaker Integration
 
 Integration with the **Llama V2 model** via AWS SageMaker, providing an additional layer of control, is achievable through IntelliNode.
 
