@@ -32,16 +32,16 @@ responses.forEach(response => console.log('- ', response));
 Now let's mov to the Llama V2 model from Replicate. The provided endpoint is still in the early stages and provides one input for each request.
 1. Import the necessary classes.
 ```javascript
-const { Chatbot, ChatLLamaInput, SupportedChatModels } = require('intellinode');
+const { Chatbot, LLamaReplicateInput, SupportedChatModels } = require('intellinode');
 ```
 2. You'll need a valid API key. This time, it should be for replicate.com. 
 ```javascript
 const chatbot = new Chatbot(REPLICATE_API_KEY, SupportedChatModels.REPLICATE);
 ```
-3. Create the chat input with `ChatLLamaInput`
+3. Create the chat input with `LLamaReplicateInput`
 ```javascript
 const system = 'You are a helpful assistant.';
-const input = new ChatLLamaInput(system);
+const input = new LLamaReplicateInput(system);
 input.addUserMessage('Explain the plot of the Inception movie in one line.');
 ```
 4. Use the `chatbot` instance to send chat input:
