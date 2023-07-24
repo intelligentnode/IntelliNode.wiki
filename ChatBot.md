@@ -87,7 +87,7 @@ const { Chatbot, LLamaSageInput, SupportedChatModels } = require('intellinode');
 ```javascript
 const chatbot = new Chatbot(null /*replace with api key, if the model not deployed in open gateway*/, 
                             SupportedChatModels.SAGEMAKER, 
-                            {url: process.env.AWS_API_URL /*replace with API gateway link*/});
+                            {url: process.env.AWS_API_URL /*replace with your API gateway url*/});
 ```
 
 3. Create the chat input with `LLamaSageInput`:
