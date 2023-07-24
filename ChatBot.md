@@ -106,7 +106,7 @@ The steps to leverage AWS SageMaker for hosting the **Llama V2 model**:
 
 5. **Set Up Environment Variable**: Create an environment variable named `llama_endpoint` with the value of the SageMaker endpoint.
 
-6. **Intellinode Lambda Import**: You need to import the prepared Lambda zip file that establishes a connection to your SageMaker Llama deployment. This export is a zip file, and it can be found in the [lambda_llama_sagemaker](https://github.com/Barqawiz/IntelliNode/tree/main/samples/lambda_llama_sagemaker) directory of the IntelliNode Github repository.
+6. **Intellinode Lambda Import**: You need to import the prepared Lambda zip file that establishes a connection to your SageMaker Llama deployment. This export is a zip file, and it can be found in the [lambda_llama_sagemaker](https://github.com/Barqawiz/IntelliNode/tree/main/samples/lambda_llama_sagemaker) directory.
 
 7. **API Gateway Configuration**: Click on the "Add trigger" option on the Lambda function page, and select "API Gateway" from the list of available triggers.
 
