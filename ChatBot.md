@@ -1,6 +1,6 @@
-We will demonstrate how to use the IntelliNode library to create chatbots with various AI models, such as **OpenAI chatGPT** and Replicate (provider of **Llama V2 model**).
+IntelliNode library allows integration with various AI models, including **OpenAI's ChatGPT** and **Llama V2 model** from Replicate or AWS SageMaker.
 
-Let's get started. We'll first demonstrate how to set up a chatbot with OpenAI and then with Replicate's Llama V2 model.
+First, we will demonstrate the setup for OpenAI's ChatGPT, followed by the two methods of integrating the Llama V2 model - through Replicate's API or AWS SageMaker dedicated deployment. All the models are available with the unified chatbot interface with a minimum code change when switching between models.
 
 # ChatGPT Model
 
@@ -28,8 +28,13 @@ responses.forEach(response => console.log('- ', response));
 ```
 
 
-# LLama V2 Model
-Now let's mov to the Llama V2 model from Replicate. The provided endpoint is still in the early stages and provides one input for each request.
+
+# Llama V2 Model 
+
+Integration with Llama V2 is attainable via two alternatives, using Replicate's API and through AWS SageMaker.
+
+## Replicate's Llama Integration
+
 1. Import the necessary classes.
 ```javascript
 const { Chatbot, LLamaReplicateInput, SupportedChatModels } = require('intellinode');
@@ -51,3 +56,60 @@ const response = await chatbot.chat(input);
 console.log('- ', response);
 ```
 
+## AWS SageMaker Integration:
+
+Integration with the **Llama V2 model** via AWS SageMaker, providing an additional layer of control, is achievable through IntelliNode.
+
+#### IntelliNode Integration
+
+1. Import the necessary classes:
+
+```javascript
+const { Chatbot, LLamaSageInput, SupportedChatModels } = require('intellinode');
+```
+
+2. With AWS SageMaker, you'll be providing the URL of your API gateway:
+
+```javascript
+const chatbot = new Chatbot(null /*replace with api key, if the model not deployed in open gateway*/, 
+                            SupportedChatModels.SAGEMAKER, 
+                            {url: process.env.AWS_API_URL /*replace with API gateway link*/});
+```
+
+3. Create the chat input with `LLamaSageInput`:
+
+```javascript
+const system = 'You are a helpful assistant.';
+const input = new LLamaSageInput(system);
+input.addUserMessage('Explain the plot of the Inception movie in one line.');
+```
+
+4. Use the `chatbot` instance to send the chat input:
+
+```javascript
+const response = await chatbot.chat(input);
+
+console.log('Chatbot response:' + response);
+```
+
+#### Prerequisite to Integrate AWS SageMaker and IntelliNode
+
+The steps to leverage AWS SageMaker for hosting the **Llama V2 model**:
+
+1. **Create a SageMaker Domain**: Begin by setting up a domain on your AWS SageMaker. This step establishes a controlled space for your SageMaker operations.
+
+2. **Deploy the Llama Model**: Utilize SageMaker JumpStart to deploy the Llama model you plan to integrate.
+
+3. **Copy the Endpoint Name**: Once you have a model deployed, make sure to note the endpoint name, which is crucial for future steps.
+
+4. **Create a Node.js Lambda Function**: AWS Lambda allows running the back-end code without managing servers. Create a Node.js lambda function to use for integrating the deployed model.
+
+5. **Set Up Environment Variable**: Create an environment variable named `llama_endpoint` with the value of the SageMaker endpoint.
+
+6. **Intellinode Lambda Import**: You need to import the prepared Lambda zip file that establishes a connection to your SageMaker Llama deployment. This export is a zip file, and it can be found in the [lambda_llama_sagemaker](https://github.com/Barqawiz/IntelliNode/tree/main/samples/lambda_llama_sagemaker) directory of the IntelliNode Github repository.
+
+7. **API Gateway Configuration**: Click on the "Add trigger" option on the Lambda function page, and select "API Gateway" from the list of available triggers.
+
+8. **Lambda Function Settings**: Update the lambda role to grant necessary permissions to access SageMaker endpoints. Additionally, the function's timeout period should be extended to accommodate the processing time. Make these adjustments in the "Configuration" tab of your Lambda function.
+
+Once you complete these steps, your AWS SageMaker will be ready to host and run the Llama V2 model, and you can easily integrate it with IntelliNode.
