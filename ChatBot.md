@@ -56,6 +56,20 @@ const response = await chatbot.chat(input);
 console.log('- ', response);
 ```
 
+**Advanced Settings**
+
+You can create the input with the desired model name:
+
+```javascript
+// import the config loader
+const {Config2} = require('intellinode');
+
+// llama 13B model (default)
+const input = new LLamaReplicateInput(system, {model: Config2.getInstance().getProperty('models.replicate.llama.13b')});
+// llama 70B model 
+const input = new LLamaReplicateInput(system, {model: Config2.getInstance().getProperty('models.replicate.llama.70b')});
+```
+
 ## AWS SageMaker Integration:
 
 Integration with the **Llama V2 model** via AWS SageMaker, providing an additional layer of control, is achievable through IntelliNode.
