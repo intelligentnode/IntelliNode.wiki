@@ -31,7 +31,13 @@ responses.forEach(response => console.log('- ', response));
 
 # Llama V2 Model 
 
-Integration with Llama V2 is attainable via two alternatives, using Replicate's API and through AWS SageMaker.
+Integration with Llama V2 is attainable via two alternatives, using:
+1. Replicate's API.
+2. AWS SageMaker hosted in your account ([go to steps](https://github.com/Barqawiz/IntelliNode/wiki/ChatBot#aws-sagemaker-integration)).
+
+## Installation
+`npm i intellinode`
+
 
 ## Replicate's Llama Integration
 
