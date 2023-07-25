@@ -80,7 +80,7 @@ const input = new LLamaReplicateInput(system, {model: Config2.getInstance().getP
 
 Integration with the **Llama V2 model** via AWS SageMaker, providing an additional layer of control, is achievable through IntelliNode.
 
-**IntelliNode Integration**
+##### IntelliNode Integration
 
 1. Import the necessary classes:
 
@@ -112,7 +112,7 @@ const response = await chatbot.chat(input);
 console.log('Chatbot response:' + response);
 ```
 
-**Prerequisite to Integrate AWS SageMaker and IntelliNode**
+##### Prerequisite to Integrate AWS SageMaker and IntelliNode
 
 The steps to leverage AWS SageMaker for hosting the **Llama V2 model**:
 
