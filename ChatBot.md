@@ -88,7 +88,7 @@ Integration with the **Llama V2 model** via AWS SageMaker, providing an addition
 const { Chatbot, LLamaSageInput, SupportedChatModels } = require('intellinode');
 ```
 
-2. With AWS SageMaker, you'll be providing the URL of your API gateway:
+2. With AWS SageMaker, you'll be providing the URL of your API gateway, _the steps to deploy your model and get the URL in the next section_:
 
 ```javascript
 const chatbot = new Chatbot(null /*replace with api key, if the model not deployed in open gateway*/, 
