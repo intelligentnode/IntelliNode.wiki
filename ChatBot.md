@@ -82,6 +82,7 @@ Integration with the **Llama V2 model** via AWS SageMaker, providing an addition
 
 #### IntelliNode Integration
 
+
 1. Import the necessary classes:
 
 ```javascript
@@ -112,7 +113,9 @@ const response = await chatbot.chat(input);
 console.log('Chatbot response:' + response);
 ```
 
+
 #### Prerequisite to Integrate AWS SageMaker and IntelliNode
+
 <img src="https://github.com/Barqawiz/IntelliNode/blob/main/images/llama_sagemaker/s1_sagemaker.png" width="500em">
 
 The steps to leverage AWS SageMaker for hosting the **Llama V2 model**:
