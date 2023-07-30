@@ -1,5 +1,3 @@
-# Model Evaluation
-
 The IntelliNode module provides a comprehensive evaluation mechanism that enables quick comparisons between different large models. With this feature, you can evaluate and determine which model is better suited to your use cases.
 
 ## LLM Evaluation
