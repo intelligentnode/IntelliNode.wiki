@@ -18,7 +18,7 @@ Create a list of the chat or language models you want to evaluate with each prov
 
 ```javascript
 const openaiChat = { 
-    apiKey: openaiChatKey, 
+    apiKey: openaiKey, 
     provider: SupportedChatModels.OPENAI, 
     type: 'chat', 
     model: 'gpt-3.5-turbo', 
@@ -26,22 +26,29 @@ const openaiChat = {
 };
 
 const cohereCompletion = { 
-    apiKey: cohereCompletionKey, 
+    apiKey: cohereKey, 
     provider: SupportedLangModels.COHERE, 
     type: 'completion', 
     model: 'command', 
     maxTokens: 50 
 };
 
+const llamaChat = {
+    apiKey: ReplicateKey, 
+    provider: SupportedChatModels.REPLICATE,
+    type:'chat', 
+    model: '13b-chat', 
+    maxTokens: 50
+}
+
 // the models set to compare
-const providerSets = [openaiChat, cohereCompletion];
+const providerSets = [openaiChat, cohereCompletion, llamaChat];
 ```
 
 **Step 3: Call LLMEvaluation** <br/>
 Create an instance of LLMEvaluation and provide it with the models set:
 ```javascript
 // create the LLMEvaluation with the desired embedding algorithm for unified comparison.
-// In this example we use Openai for embedding to compare all provided models.
 const llmEvaluation = new LLMEvaluation(openaiKey, 'openai');
 
 // the model input
@@ -60,19 +67,24 @@ const results = await llmEvaluation.compareModels(inputString, targetAnswers, pr
 The function will return an object that contains the prediction from each model, along with its cosine similarity score and euclidean distance score compared to the target answers. 
 ```
 {
-  openai: [
+  'openai/gpt-3.5-turbo': [
     {
       prediction: 'Photosynthesis is how plants make food for themselves....',
       score_cosine_similarity: 0.9566836802012463,
       score_euclidean_distance: 0.29175853870023755
     }
   ],
-  cohere: [
+  'cohere/command': [
     {
       prediction: "Photosynthesis is the process by which plants use the energy .....",
       score_cosine_similarity: 0.9378139154300577,
       score_euclidean_distance: 0.3512465738424273
     }
+  ],
+  'replicate/13b-chat': [
+      prediction: "Here's an explanation of photosynthesis in simple terms .....",
+      score_cosine_similarity: 0.9096764395396765,
+      score_euclidean_distance: 0.4248874961328429
   ],
   lookup: {
     cosine_similarity: 'a value closer to 1 indicates a higher degree of similarity between two vectors',
