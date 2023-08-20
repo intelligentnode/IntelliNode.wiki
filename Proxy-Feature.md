@@ -47,20 +47,3 @@ To clean the custom proxy on the application level and direct all connections th
 ```
 ProxyHelper.getInstance().setOriginOpenai();
 ```
-## Multiple Openai Accounts
-The current Openai library does not support multiple accounts, which limits the ability to create a scalable solution.
-This is resolved with IntelliNode using the proxy feature, you can create different chatbots with different accounts.<br>
-Azure account chatbot:
-```JS
-azureProxyHelper = new ProxyHelper();
-azureProxyHelper.setAzureOpenai(resourceName);
-const chatbot_azure = new Chatbot(apiKey, SupportedChatModels.OPENAI, azureProxyHelper);
-```
-Openai account chatbot:
-```JS
-// account1 key
-const chatbot_openai1 = new Chatbot(apiKey1, SupportedChatModels.OPENAI);
-// account2 key
-const chatbot_openai2 = new Chatbot(apiKey2, SupportedChatModels.OPENAI);
-```
-
