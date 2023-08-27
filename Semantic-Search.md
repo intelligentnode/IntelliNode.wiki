@@ -3,7 +3,7 @@ The semantic search module provides scalable functionality to enhance the search
 The IntelliNode SemanticSearch module offers two key features:
 1. **Semantic Search**: This applies contextual search operations by converting documents into vectors and applying semantic understanding using multiple providers such as OpenAI and Cohere.
 
-2. **Semantic Search Paging**: For larger datasets, apply the semantic search in iterations, comparing the top 'n' matches at a time. This ensures efficient memory usage and faster execution time even for large-scale data.
+2. **Semantic Search Paging**: For larger datasets, apply the semantic search in iterations, comparing the top 'n' matches at a time. This ensures efficient memory usage.
 
 ## Semantic Search 
 1. Start by importing the `SemanticSearch` from IntelliNode:
