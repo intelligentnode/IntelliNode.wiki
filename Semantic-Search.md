@@ -1,4 +1,4 @@
-The semantic search module provides scalable functionality to enhance the search capabilities using semantic understanding.
+The SemanticSearch module offers scalable and efficient search capabilities by leveraging semantic understanding. It transforms text data into vector embeddings and employs cosine similarity to identify the most semantically related matches. 
 
 The IntelliNode SemanticSearch module offers two key features:
 1. **Semantic Search**: This applies contextual search operations by converting documents into vectors and applying semantic understanding using multiple providers such as OpenAI and Cohere.
@@ -80,7 +80,7 @@ For larger data sets, IntelliNode provides a SemanticSearchPaging feature. This 
    console.log('Semantic Search Results:', results);
    ```
 
-- Output example:
+- Output example, the score calculated using cosine similarity:
 
    ```sh
    [{ text: 'Greetings from IntelliNode!', score: 0.9966673636144003 },
