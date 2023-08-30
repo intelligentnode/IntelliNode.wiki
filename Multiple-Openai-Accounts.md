@@ -1,6 +1,6 @@
 With IntelliNode, you can create different openai instances with different accounts. For instance, your microservice can have a chatbot connected to the openai platform and another connected to Azure deployment.<br>
 
-### Openai platform chatbot:
+### Openai platform chatbot
 ```JS
 const { Chatbot, ChatGPTInput, SupportedChatModels } = require('intellinode');
 ```
@@ -22,7 +22,7 @@ const chatbotOpenai2 = new Chatbot(apiKey2, SupportedChatModels.OPENAI);
 const chatResponses2 = await chatbotOpenai2.chat(input);
 
 ```
-### Azure account chatbot:
+### Azure account chatbot
 ```JS
 const { ProxyHelper, Chatbot, ChatGPTInput, SupportedChatModels } = require('intellinode');
 ```
@@ -44,7 +44,7 @@ const chatResponses = await chatbotAzure.chat(input);
 
 ```
 
-### Openai platform embedding:
+### Openai platform embedding
 ```JS
 const { RemoteEmbedModel, EmbedInput } = require('intellinode');
 ```
