@@ -26,7 +26,19 @@ const responses = await chatbot.chat(input);
 
 responses.forEach(response => console.log('- ', response));
 ```
+## ChatGPT streaming
 
+To use the ChatGPT streaming with IntelliNodese, call `chatbot .stream` method to send the chat input and receive a stream of responses:
+
+```javascript
+let response = '';
+for await (const contentText of chatbot.stream(input)) {
+  response += contentText;
+  console.log('Received chunk:', contentText);
+}
+```
+
+By using the `chatbot.stream`, you can receive a stream of responses from ChatGPT instead of waiting for the entire conversation to complete. The stream function supported for openai provider only.
 
 
 # Llama V2 Model 
