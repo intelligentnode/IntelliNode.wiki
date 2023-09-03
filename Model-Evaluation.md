@@ -34,7 +34,7 @@ const cohereCompletion = {
 };
 
 const llamaChat = {
-    apiKey: ReplicateKey, 
+    apiKey: replicateKey, 
     provider: SupportedChatModels.REPLICATE,
     type:'chat', 
     model: '13b-chat', 
