@@ -26,9 +26,9 @@ const responses = await chatbot.chat(input);
 
 responses.forEach(response => console.log('- ', response));
 ```
-## ChatGPT streaming
+## ChatGPT Streaming
 
-To use the ChatGPT streaming with IntelliNodese, call `chatbot .stream` method to send the chat input and receive a stream of responses:
+To use the ChatGPT streaming with IntelliNodese, call `chatbot.stream` method to send the chat input and receive a stream of responses:
 
 ```javascript
 let response = '';
