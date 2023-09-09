@@ -1,6 +1,5 @@
 
-<img src="https://github.com/Barqawiz/IntelliNode/blob/main/images/intelligent_node_header.png" width="300em">
-
+<img src="https://github.com/Barqawiz/IntelliNode/blob/main/images/intellinode_new_header.png" width="300em">
 
 Intelligent Node is designed to provide unified access to various AI models. It is built on three key pillars to ensure scalability and flexibility:
 
@@ -8,6 +7,9 @@ Intelligent Node is designed to provide unified access to various AI models. It 
 * **The controller layer** offers a unified input to any language, image, or speech model.
 * **The function layer** provides abstract application layers with the ability to extend the use cases based on apps’ needs.
 
+```
+npm i intellinode
+```
 
 ***
 
@@ -38,11 +40,4 @@ Intelligent Node also provides a set of functions that offer higher-level abstra
 
 ***
 
-
-To install Intelligent Node, you can use the npm package manager:
-
-```
-npm i intellinode
-```
-
-By leveraging the wrapper layer, the controller layer, and the provided functions, Intelligent Node simplifies the process of accessing and utilizing AI models in your applications. You can easily switch between different AI models and expand the functionality based on your specific use cases.
+Intelligent Node simplifies the process of accessing and utilizing AI models in your applications. You can easily switch between different AI models and expand the functionality based on your specific use cases.
