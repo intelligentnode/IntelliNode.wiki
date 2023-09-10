@@ -35,8 +35,9 @@ Intelligent Node also provides a set of functions that offer higher-level abstra
 * **Gen**: The fastest way to interact with AI models for your use cases, one line to generate tuned content.
 * **Chatbot**: A function that integrates chatbot capabilities using chatGPT and Llama models.
 * **SemanticSearch**: A function that speeds the semantic search integration using powerful embedding providers.
-* **TextAnalyzer**: sentiment analysis, text summaries, and more.
-
+* **SemanticSearchPaging**: Apply the semantic search in iterations for large datasets.
+* **TextAnalyzer**: Sentiment analysis, text summaries, and more.
+* **LLMEvaluation**: Evaluate multiple models with minimum code and select the suitable one for your use cases.
 
 ***
 
