@@ -37,7 +37,8 @@ Intelligent Node also provides a set of functions that offer higher-level abstra
 * **SemanticSearch**: A function that speeds the semantic search integration using powerful embedding providers.
 * **SemanticSearchPaging**: Apply the semantic search in iterations for large datasets.
 * **TextAnalyzer**: Sentiment analysis, text summaries, and more.
-* **LLMEvaluation**: Evaluate multiple models with minimum code and select the suitable one for your use cases.
+* **LLMEvaluation**: Evaluate multiple language models with minimum code and select the suitable one for your use cases.
+* **ChatContext**: Manage the chatbot window size limitation by returning the relevant messages for the user input.
 
 ***
 
