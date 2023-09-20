@@ -1,6 +1,8 @@
 
 <img src="https://github.com/Barqawiz/IntelliNode/blob/main/images/intellinode_new_header.png" width="300em">
 
+<br><br>
+
 Intelligent Node is designed to provide unified access to various AI models. It is built on three key pillars to ensure scalability and flexibility:
 
 * **The wrapper layer** provides low-level access to the latest AI models and libraries.
