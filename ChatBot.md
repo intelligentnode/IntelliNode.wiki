@@ -9,7 +9,7 @@ We will demonstrate the setup for OpenAI's ChatGPT, followed by the two methods 
 const { Chatbot, ChatGPTInput, ChatGPTMessage } = require('intellinode');
 ```
 
-2. To use OpenAI, you'll need a valid API key. Create a `Chatbot` instance, providing the OpenAI API key and 'openai' as the provider.
+2. To use OpenAI, you'll need a valid API key. Create a `Chatbot` instance, providing the API key and 'openai' as the provider.
 ```javascript
 const chatbot = new Chatbot(OPENAI_API_KEY, 'openai');
 ```
@@ -40,12 +40,53 @@ for await (const contentText of chatbot.stream(input)) {
 
 By using the `chatbot.stream`, you can receive a stream of responses from ChatGPT instead of waiting for the entire conversation to complete. The stream function supported for openai provider only.
 
+# Cohere Chatbot
+Initiate the chatbot with cohere coral model and web search capabilities.
+1. Import the necessary modules.
+```javascript
+const { Chatbot, CohereInput, SupportedChatModels } = require('intellinode');
+```
+2. Initiate the chatbot object with a valid api key from (cohere.com).
+```javascript
+const bot = new Chatbot(process.env.COHERE_API_KEY, SupportedChatModels.COHERE); 
+```
+3. Prepare the input with cohere web search extension:
+```javascript
+const input = new CohereInput("You are a helpful computer programming assistant.", {web: true});
+input.addUserMessage("What is the difference between Python and Java?");
+```
+4. Call the chatbot and parse the responses.
+```javascript
+const responses = await bot.chat(input);
+responses.forEach((response) => console.log("- " + response));
+```
+
+# Mistral AI
+Mistral provide open source mixer of experts models.
+
+1. Import the `Chatbot` and `MistralInput`  modules.
+```javascript
+const { Chatbot, MistralInput, SupportedChatModels } = require('intellinode');
+```
+2. Initiate the chatbot object with a valid api key from (mistral.ai).
+```javascript
+const mistralBot = new Chatbot(apiKey, SupportedChatModels.MISTRAL);
+```
+3. Prepare the input and select your preferred mistral model like `mistral-tiny` or `mistral-medium`.
+```javascript
+const input = new MistralInput('You are an art expert.', {model: 'mistral-tiny'});
+input.addUserMessage('Who painted the Mona Lisa?');
+```
+4. Call the chatbot and parse the responses.
+```javascript
+const responses = await mistralBot.chat(input);
+```
 
 # Llama V2 Model 
 
-Integration with Llama V2 is attainable via two alternatives, using:
-1. Replicate's API: simple integration.
-2. AWS SageMaker hosted in your account ([SageMaker steps](https://github.com/Barqawiz/IntelliNode/wiki/ChatBot#aws-sagemaker-integration)).
+Integration with Llama V2 is attainable via two options, using:
+1. **Replicate's API**: simple integration.
+2. **AWS SageMaker**: hosted in your account for extra privacy and control ([SageMaker steps](https://github/.com/Barqawiz/IntelliNode/wiki/ChatBot#aws-sagemaker-integration)).
 
 ## Installation
 `npm i intellinode`
