@@ -22,7 +22,9 @@ The wrapper layer objects in Intelligent Node include:
 * **HuggingWrapper**: Provides the Hugging Face inference capability with endless open-source models.
 * **OpenAIWrapper**: Offers access to the OpenAI GPT models.
 * **StabilityAIWrapper**: Enables interaction with the stable diffusion image model.
-* **StabilityAIWrapper**: Provides access to Llama v2 chat models.
+* **ReplicateWrapper**: Provides access to Llama v2 chat models.
+* **MistralAIWrapper**: Provides access to Mistral SMoE model.
+* **IntellicloudWrapper**: Connect any AI model with your data using intellinode one key.
 
 The controller layer includes:
 
