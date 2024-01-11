@@ -40,7 +40,7 @@ for await (const contentText of chatbot.stream(input)) {
 
 By using the `chatbot.stream`, you can receive a stream of responses from ChatGPT instead of waiting for the entire conversation to complete. The stream function supported for openai provider only.
 
-# Cohere Chatbot
+# Cohere Model
 Initiate the chatbot with cohere coral model and web search capabilities.
 1. Import the necessary modules.
 ```javascript
