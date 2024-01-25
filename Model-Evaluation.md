@@ -22,7 +22,7 @@ const openaiChat = {
     provider: SupportedChatModels.OPENAI, 
     type: 'chat', 
     model: 'gpt-3.5-turbo', 
-    maxTokens: 50
+    maxTokens: 100
 };
 
 const cohereCompletion = { 
@@ -30,7 +30,7 @@ const cohereCompletion = {
     provider: SupportedLangModels.COHERE, 
     type: 'completion', 
     model: 'command', 
-    maxTokens: 50 
+    maxTokens: 100 
 };
 
 const llamaChat = {
@@ -38,11 +38,19 @@ const llamaChat = {
     provider: SupportedChatModels.REPLICATE,
     type:'chat', 
     model: '13b-chat', 
-    maxTokens: 50
+    maxTokens: 100
 }
 
+
+const geminiChat = {
+  apiKey: geminiKey, 
+  provider: SupportedChatModels.GEMINI,
+  type: 'chat', 
+  model: 'gemini'
+};
+
 // the models set to compare
-const providerSets = [openaiChat, cohereCompletion, llamaChat];
+const providerSets = [openaiChat, cohereCompletion, llamaChat, geminiChat];
 ```
 
 **Step 3: Call LLMEvaluation** <br/>
@@ -74,18 +82,12 @@ The function will return an object that contains the prediction from each model,
       score_euclidean_distance: 0.29175853870023755
     }
   ],
-  'cohere/command': [
-    {
-      prediction: "Photosynthesis is the process by which plants use the energy .....",
-      score_cosine_similarity: 0.9378139154300577,
-      score_euclidean_distance: 0.3512465738424273
-    }
-  ],
   'replicate/13b-chat': [
       prediction: "Here's an explanation of photosynthesis in simple terms .....",
       score_cosine_similarity: 0.9096764395396765,
       score_euclidean_distance: 0.4248874961328429
   ],
+  ...
   lookup: {
     cosine_similarity: 'a value closer to 1 indicates a higher degree of similarity between two vectors',
     euclidean_distance: 'the lower the value, the closer the two points'
