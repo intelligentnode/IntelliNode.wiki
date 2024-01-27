@@ -1,4 +1,4 @@
-## Getting Started With IntelliNode
+## Getting Started With IntelliNode One Kye
 
 IntelliNode cloud allows you to connect your data to various chatbot engines, including OpenAI ChatGPT, Google Gemini, and LLama V2. This integration enables a tailored chatbot agent experience, providing tuned responses to the context of your uploaded documents or diagram images. 
 
