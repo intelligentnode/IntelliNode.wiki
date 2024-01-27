@@ -64,6 +64,28 @@ const responses = await geminiBot.chat(input);
 responses.forEach(response => console.log("- " + response));
 ```
 
+
+### Mistral AI
+
+To configure the **Mistral** open source model with your data, use the **One Key**:
+
+```javascript
+const mistralBot = new Chatbot(mistralApiKey, SupportedChatModels.MISTRAL, null, {oneKey: intelliKey});
+```
+
+You can interact with the Mistral bot using this code:
+
+```javascript
+const { MistralInput } = require("intellinode");
+
+const input = new MistralInput();
+input.addUserMessage(query);
+
+const responses = await mistralBot.chat(input);
+responses.forEach(response => console.log("- " + response));
+```
+
+
 ### LLama V2 - Replicate
 
 To implement **LLama V2 - Replicate Bot** with the **One Key**, use:
