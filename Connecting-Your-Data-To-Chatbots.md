@@ -1,82 +1,85 @@
-IntelliNode cloud allows you to connect your data to various chatbot engines, including OpenAI's ChatGPT, Google's Gemini, and LLama V2. This integration enables a tailored chatbot agent experience, providing responses that are tuned to the context of your uploaded documents or diagram images. 
+## Getting Started With IntelliNode
 
-### Getting Started
+IntelliNode cloud allows you to connect your data to various chatbot engines, including OpenAI ChatGPT, Google Gemini, and LLama V2. This integration enables a tailored chatbot agent experience, providing tuned responses to the context of your uploaded documents or diagram images. 
 
-1. Navigate to **[IntelliNode App](https://app.intellinode.ai/)**.
-2. Create a new project with the **Document** option.
+### How to Setup IntelliNode
+1. Visit the **[IntelliNode App](https://app.intellinode.ai/)** portal.
+2. Start a project using the **Document** option.
 3. Upload your documents or images, such as PDF, DOC, DOCX, PNG, JPG, and code files.
 4. Copy the generated **One Key**; this key will be used to connect IntelliNode's chatbot to your uploaded data.
 
+## Implementation of Chatbot Models
+The setup code is identical for all bots, making it easy to switch between them. You can employ your **One Key** with different language models as shown in the examples below:
 
-### Implementation
-
-#### 1. Setting Up Chatbots
-
-You can employ your **One Key** with different language models as shown in the examples below:
+First, import the necessary modules:
 
 ```javascript
 const { Chatbot, SupportedChatModels } = require("intellinode");
-intelliKey = '<generated_one_key>'
+const intelliKey = '<generated_one_key>';
 ```
 
-**OpenAI ChatGPT Bot**:
+Assuming that your data set includes software contracts, you can ask the chatbots details about the contract using this code:
+
 ```javascript
-const openaiBot = new Chatbot(openaiKey, SupportedChatModels.OPENAI, null, {oneKey:intelliKey});
+let query = "List to me the included features in vector database contract"
 ```
 
-**Google Gemini**:
+### OpenAI ChatGPT
+
+Incorporate the **One Key** with chatGPT in the following way:
+
 ```javascript
-const geminiBot = new Chatbot(geminiApiKey, SupportedChatModels.GEMINI, null, {oneKey:intelliKey});
+const openaiBot = new Chatbot(openaiKey, SupportedChatModels.OPENAI, null, {oneKey: intelliKey});
 ```
 
-**LLama V2 - Replicate Bot**:
-```javascript
-const replicateBot = new Chatbot(replicateApiKey, SupportedChatModels.REPLICATE, null, {oneKey:intelliKey});
-```
+You can ask the ChatGPT bot details about the data using this code:
 
-#### 2. Call The Chatbots 
-
-Let assumed you uploaded several software contracts discussing expiration dates, features included. You can ask the chatbots something like:
-
-let query = "List to me the included features in the contract"
-
-**Interacting with OpenAI's ChatGPT**:
 ```javascript 
 const { ChatGPTInput } = require("intellinode");
 
-// initialize chat input
 const input = new ChatGPTInput();
 input.addUserMessage(query);
 
-// fetch responses
 const responses = await openaiBot.chat(input);
 responses.forEach(response => console.log("- " + response));
 ```
 
-**Interacting with Google's Gemini**:
+### Google Gemini
+
+To configure **Google Gemini**, use the **One Key** in this way:
+
+```javascript
+const geminiBot = new Chatbot(geminiApiKey, SupportedChatModels.GEMINI, null, {oneKey: intelliKey});
+```
+
+You can interact with the Gemini bot using this code:
+
 ```javascript
 const { GeminiInput } = require("intellinode");
 
-// initialize chat input
 const input = new GeminiInput();
 input.addUserMessage(query);
 
-// fetch responses
 const responses = await geminiBot.chat(input);
 responses.forEach(response => console.log("- " + response));
 ```
 
-**Interacting with LLama V2 by Replicate**:
+### LLama V2 - Replicate
+
+To implement **LLama V2 - Replicate Bot** with the **One Key**, use:
+
+```javascript
+const replicateBot = new Chatbot(replicateApiKey, SupportedChatModels.REPLICATE, null, {oneKey: intelliKey});
+```
+
+Interact with the LLama V2 bot with the following code:
+
 ```javascript
 const { LLamaReplicateInput } = require("intellinode");
 
-// initialize chat input
 const input = new LLamaReplicateInput("You are a helpful assistant!");
 input.addUserMessage(query);
 
-// fetch responses
 const responses = await replicateBot.chat(input);
 responses.forEach(response => console.log("- " + response));
 ```
-
-
