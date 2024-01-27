@@ -21,7 +21,7 @@ const intelliKey = '<generated_one_key>';
 Assuming that your data set includes software contracts, you can ask the chatbots details about the contract using this code:
 
 ```javascript
-let query = "List to me the included features in vector database contract"
+let query = "List to me the included features in the vector database contract";
 ```
 
 ### OpenAI ChatGPT
@@ -83,3 +83,58 @@ input.addUserMessage(query);
 const responses = await replicateBot.chat(input);
 responses.forEach(response => console.log("- " + response));
 ```
+
+## Advanced Options
+Improve your chatbot responses with additional customization through optional parameters:
+- `searchK`: specifies the number of references for the semantic search step.
+- `attachReference`: includes the names of reference documents with the chatbot's responses.
+
+**Example Incorporating Advanced Options with OpenAI ChatGPT**
+
+Here's how to utilize these advanced options in an OpenAI ChatGPT integration:
+
+```javascript
+
+// initiate the chatbot
+const openaiBot = new Chatbot(openaiKey, SupportedChatModels.OPENAI, null, {oneKey: intelliKey});
+
+// setup the input with the advanced options
+const input = new ChatGPTInput("you are helpful assistant", { searchK: 4, attachReference: true });
+input.addUserMessage(query);
+
+// when sending attachReference you should use result to get the content
+const responses = await openaiBot.chat(input);
+responses.result.forEach(response => console.log("- " + response));
+
+// get the referenced documents
+console.log('### the chatbot references ###')
+console.log(Object.keys(responses.references))
+
+```
+
+
+**Example Incorporating Advanced Options with Gemini**
+
+Here's how to utilize these advanced options in an OpenAI ChatGPT integration:
+
+```javascript
+
+// initiate the chatbot
+const geminiBot = new Chatbot(openaiKey, SupportedChatModels.GEMINI, null, {oneKey: intelliKey});
+
+// setup the input with the advanced options
+let query = "List to me the included features in the vector database contract";
+const input = new GeminiInput("you are helpful assistant", { searchK: 4, attachReference: true });
+input.addUserMessage(query);
+
+// when sending attachReference you should use result to get the content
+const responses = await geminiBot.chat(input);
+responses.result.forEach(response => console.log("- " + response));
+
+// get the referenced documents
+console.log('### the chatbot references ###')
+console.log(Object.keys(responses.references))
+
+```
+
+This example demonstrates how to activate document references (`attachReference: true`) and set the number of references (`searchK: 5`). This approach can be adapted to any supported chatbot model, enhancing the contextual understanding.
