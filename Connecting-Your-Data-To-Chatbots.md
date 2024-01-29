@@ -3,7 +3,7 @@
 IntelliNode cloud allows you to connect your data to various chatbot engines, including OpenAI ChatGPT, Google Gemini, and LLama V2. This integration enables a tailored chatbot agent experience, providing tuned responses to the context of your uploaded documents or diagram images. 
 
 **How setupt intellinode cloud with your data**
-1. Visit the **[IntelliNode App](https://app.intellinode.ai/)** portal.
+1. Visit the **[IntelliNode App](https://app.intellinode.ai/)**.
 2. Start a project using the **Document** option.
 3. Upload your documents or images, such as PDF, DOC, DOCX, PNG, JPG, and code files.
 4. Copy the generated **One Key**; this key will be used to connect IntelliNode's chatbot to your uploaded data.
