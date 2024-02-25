@@ -89,9 +89,7 @@ For larger data sets, IntelliNode provides a SemanticSearchPaging feature. This 
 
 Remember to wrap these functions inside an async function to handle promise returns properly.
 
-Visit the following links to access these sample codes:
+Visit the following links to access sample codes:
 
 - [Sample code for SemanticSearch](https://github.com/Barqawiz/IntelliNode/blob/main/samples/command_sample/test_semantic_search.js).
 - [Sample code for SemanticSearchPaging](https://github.com/Barqawiz/IntelliNode/blob/main/samples/command_sample/test_semantic_search_pagination.js).
-
-
